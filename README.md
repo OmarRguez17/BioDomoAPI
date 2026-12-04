@@ -6,11 +6,10 @@ API RESTful del **Bio-Domo**, un invernadero IoT con sensores (humedad del suelo
 
 | | |
 |---|---|
-| **URL pública** | https://biodomo-api.onrender.com |
-| **Estado del servicio** | https://biodomo-api.onrender.com/api/salud |
+| **Producción (Bio-Domo)** | https://biodomo.talabarteriarodriguez.com (VPS Ubuntu · Nginx + HTTPS · PM2 · MySQL) |
 | **Repositorio** | https://github.com/OmarRguez17/BioDomoAPI |
 
-> El plan gratuito de Render duerme el servicio tras 15 minutos sin uso: la primera petición puede tardar unos 30 a 50 segundos en responder.
+> El Bio-Domo funciona en producción en un VPS propio. Esta versión de la API agrega el CRUD completo (GET, POST, PUT, PATCH, DELETE) y está lista para desplegarse en Render con el archivo `render.yaml` (ver [Despliegue](#despliegue-en-render)).
 
 ## Tecnologías
 
@@ -58,11 +57,13 @@ La base de datos usa `snake_case` y la API responde en `camelCase`. Cada modelo 
 
 ## Autenticación
 
+Los ejemplos usan `http://localhost:3000`; en producción se reemplaza por la URL del servidor.
+
 - Las peticiones **GET** son públicas.
 - **POST, PUT, PATCH y DELETE** requieren el encabezado `x-api-key` con la clave configurada en la variable `API_KEY`. Si falta o es incorrecta, la API responde `401`.
 
 ```bash
-curl -X POST https://biodomo-api.onrender.com/api/plantas \
+curl -X POST http://localhost:3000/api/plantas \
   -H "Content-Type: application/json" \
   -H "x-api-key: TU_API_KEY" \
   -d '{"nombre":"Menta","especie":"Mentha spicata","humedadMin":40,"humedadMax":75}'
@@ -198,7 +199,7 @@ Respuesta de ejemplo (`GET /api/plantas/2`):
 | `bomba`, `luz` | booleano (o 1/0) | `false` por defecto |
 
 ```bash
-curl -X POST https://biodomo-api.onrender.com/api/lecturas \
+curl -X POST http://localhost:3000/api/lecturas \
   -H "Content-Type: application/json" -H "x-api-key: TU_API_KEY" \
   -d '{"humedadSuelo":48,"sueloRaw":676,"temperatura":24.5,"humedadAire":60,"bomba":0,"luz":1}'
 ```
